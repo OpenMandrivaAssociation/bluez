@@ -93,7 +93,6 @@ These are the official Bluetooth communication libraries for Linux.
 %{_bindir}/btmgmt
 %{_bindir}/ciptool
 %{_bindir}/hcitool
-%{_bindir}/gatttool
 %{_bindir}/l2ping
 %{_bindir}/rfcomm
 %{_bindir}/sdptool
@@ -386,11 +385,11 @@ install -m644 %{SOURCE7} -D %{buildroot}%{_sysconfdir}/sysconfig/dund
 install -m644 %{SOURCE8} -D %{buildroot}%{_sysconfdir}/sysconfig/hidd
 install -m644 %{SOURCE9} -D %{buildroot}%{_sysconfdir}/sysconfig/rfcomm
 
-# gatttool, avinfo and btmgmt are noinst_PROGRAMS (not installed by
-# "make install"). Use slibtool install mode so the real binary under
-# .libs/ is installed rather than the uninstalled wrapper script.
+# avinfo and btmgmt are noinst_PROGRAMS (not installed by "make install").
+# Use slibtool install mode so the real binary under .libs/ is installed
+# rather than the uninstalled wrapper script.
+# 5.88 removed gatttool.
 # Red Hat Bugzilla bugs #1141909, #1699680; Debian bug #720486
-slibtool-shared --mode=install install -m0755 build/attrib/gatttool %{buildroot}%{_bindir}/gatttool
 slibtool-shared --mode=install install -m0755 build/tools/avinfo %{buildroot}%{_bindir}/avinfo
 slibtool-shared --mode=install install -m0755 build/tools/btmgmt %{buildroot}%{_bindir}/btmgmt
 
