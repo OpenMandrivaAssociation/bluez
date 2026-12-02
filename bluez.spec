@@ -17,7 +17,7 @@ Version:	5.88
 Release:	1
 License:	GPLv2+
 Group:		Communications
-URL:		https://www.bluez.org/
+URL:		https://bluez.github.io/
 Source0:	https://www.kernel.org/pub/linux/bluetooth/%{name}-%{version}.tar.xz
 Source6:	pand.conf
 Source7:	dund.conf
